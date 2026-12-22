@@ -1,27 +1,68 @@
+# (ENG345)
+# Hourly PM10 Forecasting in Adana-Seyhan 
 
-# ENG345-PM10-Forecasting
-
-# Hourly PM10 Forecasting in Adana-Seyhan (ENG345)
-
-End-to-end machine learning pipeline for next-hour PM10 forecasting using Adana-Seyhan hourly telemetry, refactored from exploratory notebooks into modular scripts.
+An end-to-end machine learning pipeline for next-hour PM10 concentration forecasting using hourly air quality telemetry from the Adana-Seyhan monitoring station (National Air Quality Monitoring Network). The project transitions from exploratory notebooks into a reproducible, modular Python workflow.
 
 ## Project Structure
-- src/preprocess.py: CSV loading, header normalization, numeric parsing, feature engineering
-- src/train.py: chronological split, baseline/tuned model training, metrics and model export
-- demo.py: inference and verification script using models/best_pm10_model.joblib
-- models/metrics.json: evaluation metrics across candidate models
-- figures/: EDA and diagnostic visualizations
+```text
+ENG345-PM10-Forecasting/
+├── src/
+│   ├── preprocess.py          # CSV loading, header normalization, numeric parsing, feature engineering
+│   └── train.py               # Chronological split, baseline/tuned training, metric & model export
+├── figures/                   # EDA, PCA/baseline, results, and diagnostic plots
+├── models/
+│   └── metrics.json           # Evaluation metrics across candidate models (RMSE, MAE, R2)
+├── 01_exploration_and_baseline.ipynb
+├── 02_preprocessing.ipynb
+├── 03_modeling.ipynb
+├── demo.py                    # Live inference and verification script
+├── requirements.txt           # Python package dependencies
+├── .gitignore                 # Excludes virtual env, raw data, archive, and large artifacts
+└── README.md
 
-## Setup
-1. Create environment: python -m venv ml_env
-2. Install dependencies: .\ml_env\Scripts\pip.exe install -r requirements.txt
+Note: The virtual environment (ml_env/), raw CSV files, archive/, and serialized model binary (models/best_pm10_model.joblib) are excluded from version control via .gitignore.
 
-## Run
-1. .\ml_env\Scripts\python.exe src\preprocess.py
-2. .\ml_env\Scripts\python.exe src\train.py
-3. .\ml_env\Scripts\python.exe demo.py
+Data & Download Instructions
+The dataset consists of hourly ambient air quality telemetry for the Adana-Seyhan station obtained from the Turkish National Air Quality Monitoring Network (Ulusal Hava Kalitesi İzleme Ağı).
 
-## Results (1,505 chronological test rows)
-- ridge_baseline: RMSE 100.0624, MAE 19.6916, R2 -0.1668
-- rf_baseline: RMSE 91.5188, MAE 14.0317, R2 0.0239
-- xgb_tuned_15f (best): RMSE 90.3069, MAE 12.6749, R2 0.0496
+Download the station hourly dataset (.csv format) from the official portal (https://sim.csb.gov.tr/).
+
+Place the raw CSV file in the project root as adana_seyhan_raw.csv (or under data/raw/ if configured in src/preprocess.py).
+
+Ensure column headers and numeric formats match the expectations of src/preprocess.py.
+
+Dependencies & Setup Instructions
+Python: 3.9 or higher recommended.
+
+Core packages listed in requirements.txt include pandas, numpy, scikit-learn, xgboost, matplotlib, seaborn, and joblib.
+
+Windows (PowerShell)
+PowerShell
+git clone [https://github.com/esmanurtrlc007/ENG345-PM10-Forecasting.git](https://github.com/esmanurtrlc007/ENG345-PM10-Forecasting.git)
+cd ENG345-PM10-Forecasting
+python -m venv ml_env
+.\ml_env\Scripts\pip.exe install -r requirements.txt
+
+How to Run the Code
+Run the modular pipeline in the following order:
+
+1. Preprocess the raw data & engineer features:
+PowerShell
+.\ml_env\Scripts\python.exe src\preprocess.py
+
+2. Train models (chronological split) & export best model and metrics:
+PowerShell
+.\ml_env\Scripts\python.exe src\train.py
+
+3. Run the live demo / inference verification:
+PowerShell
+.\ml_env\Scripts\python.exe demo.py
+
+Model Results (1,505 Chronological Test Rows)
+Model,RMSE,MAE,R²
+ridge_baseline,100.0624,19.6916,-0.1668
+rf_baseline,91.5188,14.0317,0.0239
+xgb_tuned_15f (best),90.3069,12.6749,0.0496
+
+Author
+Esmanur Tarlacı — Environmental Engineering (ENG345)
