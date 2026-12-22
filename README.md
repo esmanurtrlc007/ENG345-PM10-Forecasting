@@ -11,7 +11,6 @@ End-to-end machine learning pipeline for next-hour PM10 forecasting using Adana-
 - demo.py: inference and verification script using models/best_pm10_model.joblib
 - models/metrics.json: evaluation metrics across candidate models
 - figures/: EDA and diagnostic visualizations
-- archive/: legacy preprocessed CSV files kept for reference
 
 ## Setup
 1. Create environment: python -m venv ml_env
