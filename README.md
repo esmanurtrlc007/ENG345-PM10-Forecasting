@@ -1,7 +1,6 @@
 
 # ENG345-PM10-Forecasting
-=======
-=======
+
 # Hourly PM10 Forecasting in Adana-Seyhan (ENG345)
 
 End-to-end machine learning pipeline for next-hour PM10 forecasting using Adana-Seyhan hourly telemetry, refactored from exploratory notebooks into modular scripts.
@@ -27,6 +26,3 @@ End-to-end machine learning pipeline for next-hour PM10 forecasting using Adana-
 - ridge_baseline: RMSE 100.0624, MAE 19.6916, R2 -0.1668
 - rf_baseline: RMSE 91.5188, MAE 14.0317, R2 0.0239
 - xgb_tuned_15f (best): RMSE 90.3069, MAE 12.6749, R2 0.0496
-
-=======
-
