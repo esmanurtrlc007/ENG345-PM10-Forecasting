@@ -1,0 +1,11 @@
+﻿ml_env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+models/*.joblib
+data/raw/
+archive/
+*.xlsx
+*.xls
+adana_seyhan_raw.csv
+~$*
