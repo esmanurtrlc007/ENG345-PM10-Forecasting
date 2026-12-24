@@ -1,9 +1,9 @@
-# (ENG345)
-# Hourly PM10 Forecasting in Adana-Seyhan 
+# Hourly PM10 Forecasting in Adana-Seyhan (ENG345)
 
 An end-to-end machine learning pipeline for next-hour PM10 concentration forecasting using hourly air quality telemetry from the Adana-Seyhan monitoring station (National Air Quality Monitoring Network). The project transitions from exploratory notebooks into a reproducible, modular Python workflow.
 
 ## Project Structure
+
 ```text
 ENG345-PM10-Forecasting/
 ├── src/
@@ -19,13 +19,13 @@ ENG345-PM10-Forecasting/
 ├── requirements.txt           # Python package dependencies
 ├── .gitignore                 # Excludes virtual env, raw data, archive, and large artifacts
 └── README.md
-
-Note: The virtual environment (ml_env/), raw CSV files, archive/, and serialized model binary (models/best_pm10_model.joblib) are excluded from version control via .gitignore.
+```
+    Note: The virtual environment (ml_env/), raw CSV files, archive/, and serialized model binary (models/best_pm10_model.joblib) are excluded from version control via .gitignore.
 
 Data & Download Instructions
 The dataset consists of hourly ambient air quality telemetry for the Adana-Seyhan station obtained from the Turkish National Air Quality Monitoring Network (Ulusal Hava Kalitesi İzleme Ağı).
 
-Download the station hourly dataset (.csv format) from the official portal (https://sim.csb.gov.tr/).
+Download the station hourly dataset (.csv format) from the official monitoring portal.
 
 Place the raw CSV file in the project root as adana_seyhan_raw.csv (or under data/raw/ if configured in src/preprocess.py).
 
@@ -34,7 +34,7 @@ Ensure column headers and numeric formats match the expectations of src/preproce
 Dependencies & Setup Instructions
 Python: 3.9 or higher recommended.
 
-Core packages listed in requirements.txt include pandas, numpy, scikit-learn, xgboost, matplotlib, seaborn, and joblib.
+Core packages (listed in requirements.txt): pandas, numpy, scikit-learn, xgboost, matplotlib, seaborn, and joblib.
 
 Windows (PowerShell)
 PowerShell
@@ -59,6 +59,7 @@ PowerShell
 .\ml_env\Scripts\python.exe demo.py
 
 ## Model Results (1,458 Chronological Test Rows)
+
 | Model | RMSE (µg/m³) | MAE (µg/m³) | R² |
 | :--- | :---: | :---: | :---: |
 | `ridge_baseline` | 18.8614 | 8.8444 | 0.6542 |
@@ -66,4 +67,4 @@ PowerShell
 | **`xgb_tuned_15f` (best)** | **15.5818** | **6.7848** | **0.7640** |
 
 Author
-Esmanur Tarlacı — Environmental Engineering (ENG345)
+Esmanur Tarlacı (220103003008) — Environmental Engineering (ENG345)
