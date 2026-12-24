@@ -58,11 +58,12 @@ PowerShell
 PowerShell
 .\ml_env\Scripts\python.exe demo.py
 
-Model Results (1,505 Chronological Test Rows)
-Model,RMSE,MAE,R²
-ridge_baseline,100.0624,19.6916,-0.1668
-rf_baseline,91.5188,14.0317,0.0239
-xgb_tuned_15f (best),90.3069,12.6749,0.0496
+## Model Results (1,458 Chronological Test Rows)
+| Model | RMSE (µg/m³) | MAE (µg/m³) | R² |
+| :--- | :---: | :---: | :---: |
+| `ridge_baseline` | 18.8614 | 8.8444 | 0.6542 |
+| `rf_baseline` | 15.9608 | 7.2503 | 0.7524 |
+| **`xgb_tuned_15f` (best)** | **15.5818** | **6.7848** | **0.7640** |
 
 Author
 Esmanur Tarlacı — Environmental Engineering (ENG345)
