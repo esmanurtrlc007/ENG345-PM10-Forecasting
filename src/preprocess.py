@@ -116,7 +116,11 @@ def build_features(raw_df: pd.DataFrame) -> pd.DataFrame:
         vals = parse_turkish_numeric(df[col])
         df[col] = vals.where(vals >= 0, np.nan)
 
-    df[CORE_COLS] = df[CORE_COLS].interpolate(method="linear", limit=3, limit_direction="both")
+    # Mask extreme sensor spikes above 600 ug/m3 prior to interpolation and lag creation
+    df.loc[df["PM10"] > 600, "PM10"] = np.nan
+
+    # Interpolate only short internal gaps (<= 3 hours) to avoid boundary leakage
+    df[CORE_COLS] = df[CORE_COLS].interpolate(method="linear", limit=3, limit_area="inside")
 
     hour = df["Timestamp"].dt.hour
     dow = df["Timestamp"].dt.dayofweek
@@ -129,13 +133,16 @@ def build_features(raw_df: pd.DataFrame) -> pd.DataFrame:
     df["month_sin"] = np.sin(2 * np.pi * month / 12.0)
     df["month_cos"] = np.cos(2 * np.pi * month / 12.0)
 
-    df["PM10_lag1"] = df[RAW_TARGET_COL].shift(1)
-    df["PM10_lag3"] = df[RAW_TARGET_COL].shift(3)
-    df["PM10_lag24"] = df[RAW_TARGET_COL].shift(24)
-    df["PM10_roll6_mean"] = df[RAW_TARGET_COL].shift(1).rolling(window=6, min_periods=1).mean()
+    # Autoregressive lags aligned to forecast target t+1
+    df["PM10_lag1"] = df[RAW_TARGET_COL]
+    df["PM10_lag3"] = df[RAW_TARGET_COL].shift(2)
+    df["PM10_lag24"] = df[RAW_TARGET_COL].shift(23)
+    df["PM10_roll6_mean"] = df[RAW_TARGET_COL].rolling(window=6, min_periods=6).mean()
     df["CO_x_hour_cos"] = df["CO"] * df["hour_cos"]
 
     df[TARGET_COL] = df[RAW_TARGET_COL].shift(-1)
+    return df.dropna(subset=FEATURE_COLS + [TARGET_COL, RAW_TARGET_COL]).reset_index(drop=True)
+
     return df.dropna(subset=FEATURE_COLS + [TARGET_COL, RAW_TARGET_COL]).reset_index(drop=True)
 
 
