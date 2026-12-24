@@ -46,7 +46,7 @@ Windows (PowerShell)
 
 PowerShell
 
-git clone [https://github.com/esmanurtrlc007/ENG345-PM10-Forecasting.git]
+git clone [https://github.com/esmanurtrlc007/ENG345-PM10-Forecasting.git](https://github.com/esmanurtrlc007/ENG345-PM10-Forecasting.git)
 
 cd ENG345-PM10-Forecasting
 
